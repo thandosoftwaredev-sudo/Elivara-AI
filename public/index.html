@@ -1,0 +1,1294 @@
+<html lang="en" class="scroll-smooth bg-black">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta Tags -->
+  <title>ElivionAI | Intelligence, Engineered. AI Automation & Workflow Solutions</title>
+  <meta name="title" content="ElivionAI | Intelligence, Engineered. AI Automation & Workflow Solutions">
+  <meta name="description"
+    content="ElivionAI provides strategic AI automation solutions, custom AI agents, and workflow optimization to help businesses achieve 10x productivity gains and 80% cost reduction.">
+  <meta name="keywords"
+    content="AI Automation, Workflow Optimization, AI Agents, Business Intelligence, Strategic AI, ElivionAI, AI Integration, Intelligent Automation">
+  <meta name="author" content="ElivionAI">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elivionai.vercel.app/">
+  <meta property="og:title" content="ElivionAI | Intelligence, Engineered. AI Automation & Workflow Solutions">
+  <meta property="og:description"
+    content="Empowering businesses with autonomous AI systems. Save hours, reduce costs, and scale operations effortlessly.">
+  <meta property="og:image" content="https://elivionai.vercel.app/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://elivionai.vercel.app/">
+  <meta property="twitter:title" content="ElivionAI | Intelligence, Engineered. AI Automation & Workflow Solutions">
+  <meta property="twitter:description"
+    content="Empowering businesses with autonomous AI systems. Save hours, reduce costs, and scale operations effortlessly.">
+  <meta property="twitter:image" content="https://elivionai.vercel.app/og-image.jpg">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "ElivionAI",
+    "image": "https://elivionai.vercel.app/og-image.jpg",
+    "url": "https://elivionai.vercel.app/",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Global",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 0,
+      "longitude": 0
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "sameAs": [
+      "https://twitter.com/elivionai"
+    ],
+    "priceRange": "$$"
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Montserrat:wght@300;400;500;600&display=swap');
+
+    :root {
+      --emerald: #0A8F6A;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Ambient Background */
+    .ambient-light {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(10, 143, 106, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.03), transparent 25%);
+    }
+
+    /* Glassmorphism Logic */
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        0 4px 24px -1px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 8px 32px -4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Liquid Button */
+    .btn-liquid {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%), #0A8F6A;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 4px 12px rgba(10, 143, 106, 0.3);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-liquid:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 8px 24px rgba(10, 143, 106, 0.4);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(30px) scale(0.98);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity, filter;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    /* Tab Animation */
+    .tab-content {
+      display: none;
+      animation: softFade 0.5s ease forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes softFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .accordion-content {
+      transition: grid-template-rows 0.4s ease-out;
+      display: grid;
+      grid-template-rows: 0fr;
+    }
+
+    .accordion-content>div {
+      overflow: hidden;
+    }
+
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+
+    @keyframes borderBeamRotation {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    @keyframes rotate-gradient {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <link id="all-fonts-link-font-geist" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-geist">
+    .font-geist {
+      font-family: 'Geist', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-roboto" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-roboto">
+    .font-roboto {
+      font-family: 'Roboto', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-montserrat" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-montserrat">
+    .font-montserrat {
+      font-family: 'Montserrat', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-poppins" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-poppins">
+    .font-poppins {
+      font-family: 'Poppins', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-playfair" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap">
+  <style id="all-fonts-style-font-playfair">
+    .font-playfair {
+      font-family: 'Playfair Display', serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-instrument-serif" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-instrument-serif">
+    .font-instrument-serif {
+      font-family: 'Instrument Serif', serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-merriweather" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap">
+  <style id="all-fonts-style-font-merriweather">
+    .font-merriweather {
+      font-family: 'Merriweather', serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-bricolage" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-bricolage">
+    .font-bricolage {
+      font-family: 'Bricolage Grotesque', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-jakarta" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap">
+  <style id="all-fonts-style-font-jakarta">
+    .font-jakarta {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-manrope" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap">
+  <style id="all-fonts-style-font-manrope">
+    .font-manrope {
+      font-family: 'Manrope', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-space-grotesk" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-space-grotesk">
+    .font-space-grotesk {
+      font-family: 'Space Grotesk', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-work-sans" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap">
+  <style id="all-fonts-style-font-work-sans">
+    .font-work-sans {
+      font-family: 'Work Sans', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-pt-serif" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap">
+  <style id="all-fonts-style-font-pt-serif">
+    .font-pt-serif {
+      font-family: 'PT Serif', serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-geist-mono" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-geist-mono">
+    .font-geist-mono {
+      font-family: 'Geist Mono', monospace !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-space-mono" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap">
+  <style id="all-fonts-style-font-space-mono">
+    .font-space-mono {
+      font-family: 'Space Mono', monospace !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-quicksand" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap">
+  <style id="all-fonts-style-font-quicksand">
+    .font-quicksand {
+      font-family: 'Quicksand', sans-serif !important;
+    }
+  </style>
+  <link id="all-fonts-link-font-nunito" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap">
+  <style id="all-fonts-style-font-nunito">
+    .font-nunito {
+      font-family: 'Nunito', sans-serif !important;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-[#0A8F6A] selection:text-white overflow-x-hidden text-neutral-300 relative">
+  <!-- Background (component) added by Aura -->
+  <div class="aura-background-component fixed top-0 w-full h-[50vh] md:h-screen -z-10 saturate-0 opacity-80"
+    data-alpha-mask="80"
+    style="; mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+    <div class="aura-background-component top-0 w-full -z-10 absolute h-full">
+      <div data-us-project="BqS5vTHVEpn6NiF0g8iJ" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+      <script type="text/javascript">
+        !function () { if (!window.UnicornStudio) { window.UnicornStudio = { isInitialized: !1 }; var i = document.createElement("script"); i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js", i.onload = function () { window.UnicornStudio.isInitialized || (UnicornStudio.init(), window.UnicornStudio.isInitialized = !0) }, (document.head || document.body).appendChild(i) } }();
+      </script>
+    </div>
+  </div>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-light"></div>
+  <div
+    class="fixed inset-0 z-[-1] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none">
+  </div>
+
+  <!-- Header -->
+  <header
+    class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/60 backdrop-blur-xl supports-[backdrop-filter]:bg-black/30">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="relative flex items-center justify-center w-8 h-8">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-cpu text-[#0A8F6A]">
+            <rect width="16" height="16" x="4" y="4" rx="2"></rect>
+            <rect width="6" height="6" x="9" y="9" rx="1"></rect>
+            <path d="M15 2v2"></path>
+            <path d="M15 20v2"></path>
+            <path d="M2 15h2"></path>
+            <path d="M2 9h2"></path>
+            <path d="M20 15h2"></path>
+            <path d="M20 9h2"></path>
+            <path d="M9 2v2"></path>
+            <path d="M9 20v2"></path>
+          </svg>
+        </div>
+        <span class="font-bold tracking-tighter text-white text-xl uppercase">
+          ELIVIONAI
+        </span>
+      </div>
+      <nav class="hidden md:flex gap-8 text-[11px] font-medium tracking-wide uppercase text-neutral-500">
+        <a href="#process" class="hover:text-white transition-colors duration-300">
+          Process
+        </a>
+        <a href="#solutions" class="hover:text-white transition-colors duration-300">
+          Solutions
+        </a>
+        <a href="#faq" class="hover:text-white transition-colors duration-300">
+          Intel
+        </a>
+      </nav>
+      <a href="https://calendar.app.google/w78NSowLmPqAy3rV6" target="_blank" rel="noopener noreferrer"
+        class="hidden md:flex items-center justify-center px-4 py-1.5 bg-white/5 border border-white/10 text-white text-[11px] font-medium rounded hover:bg-white/10 hover:border-white/20 transition-all backdrop-blur-sm">
+        Book Consultation
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section
+    class="md:pt-48 md:pb-36 flex flex-col overflow-hidden text-center pt-32 pr-6 pb-24 pl-6 relative items-center">
+    <!-- Aura Background Component -->
+
+    <!-- Static content wrapper -->
+    <div class="relative z-10 flex flex-col items-center">
+      <!-- Laurel Motif -->
+      <div class="mb-8 opacity-60">
+        <img
+          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/3cb783e3-d3a8-4521-8174-9f5771f8e34b_320w.png?w=800&amp;q=80"
+          alt="Laurel Motif" class="w-16 h-16 object-contain" style="">
+      </div>
+
+      <h1
+        class="text-5xl md:text-7xl lg:text-8xl font-medium text-white tracking-tighter mb-8 max-w-5xl mx-auto leading-[0.95] drop-shadow-2xl">
+        Intelligence That
+        <br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-b from-neutral-400 to-neutral-700">
+          Scales Your Business.
+        </span>
+      </h1>
+
+      <p class="text-neutral-400 text-sm md:text-base max-w-xl mx-auto mb-12 leading-relaxed font-light tracking-wide">
+        ElivionAI is a strategic technology partner enabling businesses to leverage AI and automation in practical,
+        scalable, and measurable ways. We turn manual processes into autonomous systems. Replace manual workflows with
+        autonomous AI systems. We build the
+        infrastructure that saves hours, reduces costs and scales operations
+        without adding headcount.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center justify-center">
+        <a href="https://calendar.app.google/w78NSowLmPqAy3rV6" target="_blank" rel="noopener noreferrer"
+          class="group isolate inline-flex cursor-pointer overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_8px_rgba(10,143,106,0.35)] rounded-full relative shadow-[0_8px_40px_rgba(10,143,106,0.25)] w-full sm:w-auto justify-center"
+          style="--spread: 90deg; --shimmer-color: rgba(255,255,255,0.6); --radius: 9999px; --speed: 4s; --cut: 1px; --bg: rgba(255, 255, 255, 0.05);">
+          <div class="absolute inset-0">
+            <div
+              class="absolute inset-[-200%] w-[400%] h-[400%] [animation:rotate-gradient_var(--speed)_linear_infinite]">
+              <div
+                class="absolute inset-0 [background:conic-gradient(from_calc(270deg-(var(--spread)*0.5)),transparent_0,var(--shimmer-color)_var(--spread),transparent_var(--spread))]">
+              </div>
+            </div>
+          </div>
+          <div class="absolute rounded-full [background:var(--bg)] [inset:var(--cut)] backdrop-blur"></div>
+          <div
+            class="z-10 flex gap-2 sm:w-auto overflow-hidden text-xs uppercase font-semibold tracking-wider text-white w-full py-3.5 px-8 relative items-center justify-center"
+            style="border-radius: 9999px;">
+            <div
+              style="position: absolute; content: ' '; display: block; width: 200%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2), transparent); animation: borderBeamRotation 4s infinite linear; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;">
+            </div>
+            <div
+              style="position: absolute; inset: 1px; background: rgba(10, 143, 106, 0.9); border-radius: 9999px; backdrop-filter: blur(8px);"
+              class=""></div>
+            <span class="whitespace-nowrap relative z-10">Automate Now</span>
+          </div>
+        </a>
+        <a href="#solutions"
+          class="flex items-center justify-center gap-2 px-8 py-3.5 glass-panel text-neutral-300 hover:text-white text-xs uppercase font-medium tracking-wider rounded-lg transition-colors w-full sm:w-auto group">
+          View Solutions
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            data-lucide="chevron-down"
+            class="lucide lucide-chevron-down w-3.5 h-3.5 text-neutral-500 group-hover:text-white transition-colors">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-32 h-px w-full max-w-[200px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+  </section>
+
+  <!-- Why ALK Exists -->
+  <section class="py-32 px-6 border-b border-white/5 relative z-10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      <div class="reveal space-y-8">
+        <h2 class="text-3xl md:text-4xl font-medium text-white tracking-tighter">
+          The Efficiency Gap Is Costing You.
+        </h2>
+        <div class="space-y-8">
+          <div class="flex items-start gap-5 group">
+            <div class="w-0.5 h-12 bg-neutral-800 group-hover:bg-neutral-700 transition-colors mt-1"></div>
+            <div>
+              <h4 class="text-white text-sm font-medium mb-2">
+                The Manual Trap
+              </h4>
+              <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                Spending hours on data entry, scheduling, and repetitive tasks
+                drains your margins and limits your growth potential.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 group">
+            <div class="w-0.5 h-12 bg-[#0A8F6A] shadow-[0_0_15px_rgba(10,143,106,0.5)] mt-1"></div>
+            <div>
+              <h4 class="text-white text-sm font-medium mb-2">
+                The Automated Edge
+              </h4>
+              <p class="text-neutral-400 text-sm font-light leading-relaxed">
+                Leveraging AI agents allows your business to run 24/7 with zero
+                human error. We bridge the gap between effort and output.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-10 rounded-2xl relative overflow-hidden group reveal delay-100">
+        <div
+          class="absolute inset-0 bg-gradient-to-tr from-[#0A8F6A]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+        </div>
+        <div class="absolute top-0 right-0 p-6 opacity-10">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="cpu"
+            class="lucide lucide-cpu w-16 h-16 text-white">
+            <rect width="16" height="16" x="4" y="4" rx="2"></rect>
+            <rect width="6" height="6" x="9" y="9" rx="1"></rect>
+            <path d="M15 2v2"></path>
+            <path d="M15 20v2"></path>
+            <path d="M2 15h2"></path>
+            <path d="M2 9h2"></path>
+            <path d="M20 15h2"></path>
+            <path d="M20 9h2"></path>
+            <path d="M9 2v2"></path>
+            <path d="M9 20v2"></path>
+          </svg>
+        </div>
+        <p class="text-xl md:text-2xl font-light text-neutral-200 leading-relaxed mb-8 relative z-10">
+          "The future belongs to those who automate the mundane to focus on the exceptional."
+        </p>
+        <div class="flex items-center gap-3 relative z-10">
+          <div class="w-6 h-px bg-[#0A8F6A]"></div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[#0A8F6A] font-semibold">
+            ElivionAI
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables (Tabs) -->
+  <section class="py-24 px-6 border-b border-white/5 relative bg-black/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Metric 1 -->
+        <div
+          class="glass-panel p-8 rounded-xl text-center reveal group hover:border-[#0A8F6A]/30 transition-all duration-500">
+          <div
+            class="text-4xl font-semibold text-white mb-3 tracking-tighter group-hover:text-[#0A8F6A] transition-colors">
+            24/7
+          </div>
+          <div class="h-px w-8 bg-white/10 mx-auto my-4 group-hover:bg-[#0A8F6A]/50 transition-colors"></div>
+          <p class="text-xs text-neutral-400 uppercase tracking-widest font-medium mb-2">
+            Uptime
+          </p>
+          <p class="text-[10px] text-neutral-500 leading-relaxed max-w-[180px] mx-auto">
+            Your business works even when you are asleep. No breaks needed.
+          </p>
+        </div>
+        <!-- Metric 2 -->
+        <div
+          class="glass-panel p-8 rounded-xl text-center reveal delay-75 group hover:border-[#0A8F6A]/30 transition-all duration-500">
+          <div
+            class="text-4xl font-semibold text-white mb-3 tracking-tighter group-hover:text-[#0A8F6A] transition-colors">
+            10x
+          </div>
+          <div class="h-px w-8 bg-white/10 mx-auto my-4 group-hover:bg-[#0A8F6A]/50 transition-colors"></div>
+          <p class="text-xs text-neutral-400 uppercase tracking-widest font-medium mb-2">
+            Productivity
+          </p>
+          <p class="text-[10px] text-neutral-500 leading-relaxed max-w-[180px] mx-auto">
+            One AI agent can handle the workload of an entire support team.
+          </p>
+        </div>
+        <!-- Metric 3 -->
+        <div
+          class="glass-panel p-8 rounded-xl text-center reveal delay-150 group hover:border-[#0A8F6A]/30 transition-all duration-500">
+          <div
+            class="text-4xl font-semibold text-white mb-3 tracking-tighter group-hover:text-[#0A8F6A] transition-colors">
+            0%
+          </div>
+          <div class="h-px w-8 bg-white/10 mx-auto my-4 group-hover:bg-[#0A8F6A]/50 transition-colors"></div>
+          <p class="text-xs text-neutral-400 uppercase tracking-widest font-medium mb-2">
+            Error Rate
+          </p>
+          <p class="text-[10px] text-neutral-500 leading-relaxed max-w-[180px] mx-auto">
+            Remove human error from critical data entry and processes.
+          </p>
+        </div>
+        <!-- Metric 4 -->
+        <div
+          class="glass-panel p-8 rounded-xl text-center reveal delay-200 group hover:border-[#0A8F6A]/30 transition-all duration-500">
+          <div
+            class="text-4xl font-semibold text-white mb-3 tracking-tighter group-hover:text-[#0A8F6A] transition-colors">
+            80%
+          </div>
+          <div class="h-px w-8 bg-white/10 mx-auto my-4 group-hover:bg-[#0A8F6A]/50 transition-colors"></div>
+          <p class="text-xs text-neutral-400 uppercase tracking-widest font-medium mb-2">
+            Cost Reduction
+          </p>
+          <p class="text-[10px] text-neutral-500 leading-relaxed max-w-[180px] mx-auto">
+            Drastically reduce overhead by replacing manual labor with code.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="solutions" class="py-32 px-6 relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-20 reveal">
+        <h2 class="text-3xl font-medium text-white tracking-tight mb-4">
+          Tactical Solutions
+        </h2>
+        <p class="text-neutral-500 text-sm">
+          Select an architecture to inspect the system.
+        </p>
+      </div>
+
+      <!-- Custom Floating Tabs -->
+      <div class="w-full reveal delay-100">
+        <div class="flex flex-col sm:flex-row justify-center mb-12">
+          <div class="inline-flex bg-neutral-900/40 backdrop-blur-md p-1.5 rounded-full border border-white/5">
+            <button onclick="switchTab('website')" id="tab-btn-website"
+              class="px-8 py-2.5 text-xs font-medium rounded-full transition-all duration-300 bg-white/10 text-white shadow-lg border border-white/10">
+              Workflows
+            </button>
+            <button onclick="switchTab('funnel')" id="tab-btn-funnel"
+              class="px-8 py-2.5 text-xs font-medium rounded-full text-neutral-500 hover:text-white transition-all duration-300 hover:bg-white/5">
+              Support AI
+            </button>
+            <button onclick="switchTab('auto')" id="tab-btn-auto"
+              class="px-8 py-2.5 text-xs font-medium rounded-full text-neutral-500 hover:text-white transition-all duration-300 hover:bg-white/5">
+              Outreach
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Website (Now Workflows) -->
+        <div id="tab-content-website" class="tab-content active">
+          <div class="glass-panel rounded-2xl p-8 md:p-12 relative overflow-hidden">
+            <div
+              class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2">
+            </div>
+
+            <div
+              class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 pb-8 border-b border-white/5 relative z-10">
+              <div>
+                <h3 class="text-2xl font-medium text-white mb-2">
+                  Workflow Automation
+                </h3>
+                <p class="text-neutral-400 text-sm font-light">
+                  Connect your apps. Automate data entry. reclaim your time.
+                </p>
+              </div>
+              <div class="mt-6 md:mt-0 text-left md:text-right">
+
+                <span class="block text-[10px] uppercase tracking-wider text-[#0A8F6A] font-medium">
+                  Starting Investment
+                </span>
+                <span class="block text-[10px] text-neutral-500 mt-1 font-medium">
+                  Custom scoping available
+                </span>
+              </div>
+            </div>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12 relative z-10">
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Custom Zapier / Make.com Scenarios
+                </span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">CRM Data Synchronization</span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Automated Invoicing &amp; Reporting
+                </span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">Complete Workflow Audit</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 2: Funnel (Now Support AI) -->
+        <div id="tab-content-funnel" class="tab-content">
+          <div class="glass-panel rounded-2xl p-8 md:p-12 relative overflow-hidden">
+            <div
+              class="absolute top-0 right-0 w-64 h-64 bg-[#0A8F6A]/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div
+              class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 pb-8 border-b border-white/5 relative z-10">
+              <div>
+                <h3 class="text-2xl font-medium text-white mb-2">
+                  Customer Support AI
+                </h3>
+                <p class="text-neutral-400 text-sm font-light">
+                  Instant replies. 24/7 availability. Happy customers.
+                </p>
+              </div>
+
+            </div>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12 relative z-10">
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">Knowledge Base Training</span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Website Chatbot Integration
+                </span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Seamless Handover to Human
+                </span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Reduce ticket volume by 60%
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 3: Automation (Now Outreach) -->
+        <div id="tab-content-auto" class="tab-content">
+          <div class="glass-panel rounded-2xl p-8 md:p-12 relative overflow-hidden">
+            <div
+              class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div
+              class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 pb-8 border-b border-white/5 relative z-10">
+              <div>
+                <h3 class="text-2xl font-medium text-white mb-2">
+                  Outreach Systems
+                </h3>
+                <p class="text-neutral-400 text-sm font-light">
+                  Fill your pipeline on autopilot.
+                </p>
+              </div>
+              <div class="mt-6 md:mt-0 text-left md:text-right">
+                <span class="block text-3xl font-bold text-white tracking-tight">
+                  Custom
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-[#0A8F6A] font-medium">
+                  Monthly Retainer
+                </span>
+              </div>
+            </div>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12 relative z-10">
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Automated Lead Scraping
+                </span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">Personalized Email Sequences</span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">LinkedIn Engagement Bot</span>
+              </li>
+              <li class="flex items-start gap-4 text-sm text-neutral-300">
+                <div class="mt-0.5 p-0.5 rounded-full bg-[#0A8F6A]/20 text-[#0A8F6A]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    data-lucide="check" class="lucide lucide-check w-3 h-3">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </div>
+                <span class="font-light">
+                  Appointment Booking Logic
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Agents -->
+  <section class="py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center gap-3 mb-10 reveal">
+        <div class="p-2 rounded bg-white/5 border border-white/10">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot"
+            class="lucide lucide-bot w-4 h-4 text-[#0A8F6A]">
+            <path d="M12 8V4H8"></path>
+            <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+            <path d="M2 14h2"></path>
+            <path d="M20 14h2"></path>
+            <path d="M15 13v2"></path>
+            <path d="M9 13v2"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-medium text-white tracking-tight">
+          Deployed Intelligence
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Sales Agent -->
+        <div class="glass-panel p-8 rounded-xl hover:border-[#0A8F6A]/30 group transition-all duration-500 reveal">
+          <div
+            class="w-10 h-10 rounded-lg bg-[#0A8F6A]/10 flex items-center justify-center mb-6 text-[#0A8F6A] group-hover:scale-110 transition-transform duration-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap"
+              class="lucide lucide-zap w-5 h-5">
+              <path
+                d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z">
+              </path>
+            </svg>
+          </div>
+          <h3 class="text-white font-medium mb-2">Sales Agent</h3>
+          <p class="text-xs text-neutral-400 mb-6 font-light leading-relaxed">
+            Handles pricing, objections and booking. Never sell alone again.
+          </p>
+          <div class="flex items-baseline gap-1">
+            <span class="text-sm font-semibold text-white">Custom</span>
+          </div>
+        </div>
+
+        <!-- IG Agent -->
+        <div class="glass-panel p-8 rounded-xl hover:border-white/20 group transition-all duration-500 reveal delay-75">
+          <div
+            class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center mb-6 text-neutral-300 group-hover:text-white group-hover:scale-110 transition-transform duration-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="message-square" class="lucide lucide-message-square w-5 h-5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-white font-medium mb-2">Support Bot</h3>
+          <p class="text-xs text-neutral-400 mb-6 font-light leading-relaxed">
+            Replies to tickets instantly. Trained on your data.
+          </p>
+          <span class="text-[10px] px-2 py-1 rounded border border-white/10 text-neutral-400">
+            Popular
+          </span>
+        </div>
+
+        <!-- WhatsApp Agent -->
+        <div
+          class="glass-panel p-8 rounded-xl hover:border-white/20 group transition-all duration-500 reveal delay-100">
+          <div
+            class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center mb-6 text-neutral-300 group-hover:text-white group-hover:scale-110 transition-transform duration-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="database" class="lucide lucide-database w-5 h-5">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
+          <h3 class="text-white font-medium mb-2">Data Scraper</h3>
+          <p class="text-xs text-neutral-400 mb-6 font-light leading-relaxed">
+            Enrich leads and aggregate data automatically.
+          </p>
+          <span class="text-[10px] px-2 py-1 rounded border border-white/10 text-neutral-400">
+            Add-on
+          </span>
+        </div>
+
+        <!-- FB Agent -->
+        <div
+          class="glass-panel p-8 rounded-xl hover:border-white/20 group transition-all duration-500 reveal delay-150">
+          <div
+            class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center mb-6 text-neutral-300 group-hover:text-white group-hover:scale-110 transition-transform duration-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="workflow" class="lucide lucide-workflow w-5 h-5">
+              <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+              <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+              <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+            </svg>
+          </div>
+          <h3 class="text-white font-medium mb-2">Ops Manager</h3>
+          <p class="text-xs text-neutral-400 mb-6 font-light leading-relaxed">
+            Orchestrates other agents. Complete autonomy.
+          </p>
+          <span class="text-[10px] px-2 py-1 rounded border border-white/10 text-neutral-400">
+            Enterprise
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (Process) -->
+  <section id="process" class="py-32 px-6 border-t border-white/5 bg-neutral-900/10 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl font-medium text-white tracking-tight mb-16 text-center reveal">
+        Integration Protocol
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+        <!-- Connecting Line -->
+        <div
+          class="hidden md:block absolute top-6 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent -z-10">
+        </div>
+
+        <!-- Step 1 -->
+        <div class="flex flex-col md:items-center md:text-center reveal">
+          <div
+            class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-sm font-bold text-white mb-6 z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+            01
+          </div>
+          <h3 class="text-sm font-semibold text-white mb-2 uppercase tracking-wide">
+            Audit
+          </h3>
+          <p class="text-xs text-neutral-500 leading-relaxed max-w-[200px]">
+            We analyze your current manual workflows.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex flex-col md:items-center md:text-center reveal delay-75">
+          <div
+            class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-sm font-bold text-white mb-6 z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+            02
+          </div>
+          <h3 class="text-sm font-semibold text-white mb-2 uppercase tracking-wide">
+            Blueprint
+          </h3>
+          <p class="text-xs text-neutral-500 leading-relaxed max-w-[200px]">
+            We design a custom automation architecture.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex flex-col md:items-center md:text-center reveal delay-150">
+          <div
+            class="w-12 h-12 bg-[#0A8F6A] rounded-full flex items-center justify-center text-sm font-bold text-white mb-6 z-10 shadow-[0_0_25px_rgba(10,143,106,0.4)] ring-4 ring-black/50">
+            03
+          </div>
+          <h3 class="text-sm font-semibold text-white mb-2 uppercase tracking-wide">
+            Deploy
+          </h3>
+          <p class="text-xs text-neutral-500 leading-relaxed max-w-[200px]">
+            We build, test, and launch your AI agents.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flex flex-col md:items-center md:text-center reveal delay-200">
+          <div
+            class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-sm font-bold text-white mb-6 z-10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+            04
+          </div>
+          <h3 class="text-sm font-semibold text-white mb-2 uppercase tracking-wide">
+            Optimize
+          </h3>
+          <p class="text-xs text-neutral-500 leading-relaxed max-w-[200px]">
+            Continuous monitoring and improvement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Section -->
+  <section id="contact" class="py-32 px-6 relative overflow-hidden">
+    <div class="relative max-w-5xl mx-auto text-center reveal">
+      <h2 class="text-4xl md:text-5xl font-medium text-white tracking-tighter mb-8">
+        Ready to Evolve?
+      </h2>
+      <p class="text-neutral-400 mb-16 text-sm font-light">
+        Partner with us to transform your operations.
+        <br>
+        <span class="text-neutral-300">
+          Strategy. Engineering. Impact.
+        </span>
+      </p>
+
+      <div
+        class="glass-panel p-10 rounded-2xl max-w-2xl mx-auto border border-white/5 hover:border-[#0A8F6A]/30 transition-colors duration-300">
+        <div class="flex flex-col items-center gap-6">
+          <div
+            class="w-12 h-12 rounded-lg bg-[#0A8F6A]/10 flex items-center justify-center text-[#0A8F6A] shrink-0 border border-[#0A8F6A]/20">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-mail w-6 h-6">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-medium text-white mb-2">Partner with ElivionAI</h3>
+            <p class="text-sm text-neutral-400 font-light leading-relaxed mb-6">
+              We are ready to discuss your unique challenges and design a custom solution.
+            </p>
+            <a href="https://calendar.app.google/w78NSowLmPqAy3rV6" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-8 py-3 bg-[#0A8F6A] text-white text-xs font-semibold uppercase tracking-wider rounded hover:bg-[#097a5b] transition-colors shadow-lg shadow-[#0A8F6A]/20">
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 px-6 border-t border-white/5 bg-black/40">
+    <div class="max-w-2xl mx-auto reveal">
+      <h2 class="text-2xl font-medium text-white tracking-tight mb-12 text-center">
+        Operational Intel
+      </h2>
+
+      <div class="space-y-3">
+
+        <div class="border border-white/5 rounded-lg bg-white/[0.02] overflow-hidden">
+          <button onclick="toggleAccordion('faq2')"
+            class="w-full flex items-center justify-between p-5 text-left text-sm font-medium text-white hover:bg-white/5 transition-colors">
+            What industries do you serve?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="chevron-down"
+              class="lucide lucide-chevron-down w-4 h-4 transition-transform text-neutral-500" id="icon-faq2">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="faq2" class="accordion-content">
+            <div class="p-5 pt-0 text-sm text-neutral-400 font-light leading-relaxed">
+              Your solutions are industry-agnostic. We work with Finance, Healthcare, Real Estate, E-commerce,
+              Logistics, Legal, and more. Any business with data or processes can benefit.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 1 -->
+        <div class="border border-white/5 rounded-lg bg-white/[0.02] overflow-hidden">
+          <button onclick="toggleAccordion('faq1')"
+            class="w-full flex items-center justify-between p-5 text-left text-sm font-medium text-white hover:bg-white/5 transition-colors">
+            Will AI replace my staff?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="chevron-down"
+              class="lucide lucide-chevron-down w-4 h-4 transition-transform text-neutral-500" id="icon-faq1">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="faq1" class="accordion-content">
+            <div class="p-5 pt-0 text-sm text-neutral-400 font-light leading-relaxed">
+              No. AI is designed to handle repetitive, low-value tasks so your
+              team can focus on strategy, creative work, and high-level client
+              interactions. It augments your team it doesn't replace them.
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <div class="border border-white/5 rounded-lg bg-white/[0.02] overflow-hidden">
+          <button onclick="toggleAccordion('faq2')"
+            class="w-full flex items-center justify-between p-5 text-left text-sm font-medium text-white hover:bg-white/5 transition-colors">
+            Do you offer custom software?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="chevron-down"
+              class="lucide lucide-chevron-down w-4 h-4 transition-transform text-neutral-500" id="icon-faq2">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="faq2" class="accordion-content">
+            <div class="p-5 pt-0 text-sm text-neutral-400 font-light leading-relaxed">
+              Yes. We are not limited to pre-made products. We design and engineer fully custom AI, web, and backend
+              solutions tailored to your specific operational needs.
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+        <!-- FAQ Item 2 -->
+        <div class="border border-white/5 rounded-lg bg-white/[0.02] overflow-hidden">
+          <button onclick="toggleAccordion('faq2')"
+            class="w-full flex items-center justify-between p-5 text-left text-sm font-medium text-white hover:bg-white/5 transition-colors">
+            Is my data secure?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="chevron-down"
+              class="lucide lucide-chevron-down w-4 h-4 transition-transform text-neutral-500" id="icon-faq2">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="faq2" class="accordion-content">
+            <div class="p-5 pt-0 text-sm text-neutral-400 font-light leading-relaxed">
+              Yes. We prioritize security and compliance. All automation flows
+              are built with encryption and secure API handling to ensure your
+              proprietary data remains safe.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="border border-white/5 rounded-lg bg-white/[0.02] overflow-hidden">
+          <button onclick="toggleAccordion('faq3')"
+            class="w-full flex items-center justify-between p-5 text-left text-sm font-medium text-white hover:bg-white/5 transition-colors">
+            How long does implementation take?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              data-lucide="chevron-down"
+              class="lucide lucide-chevron-down w-4 h-4 transition-transform text-neutral-500" id="icon-faq3">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="faq3" class="accordion-content">
+            <div class="p-5 pt-0 text-sm text-neutral-400 font-light leading-relaxed">
+              Simple workflows can be live in 48 hours. Complex, full-business
+              automation systems typically take 14-21 days to fully scope,
+              build, test, and deploy.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 border-t border-white/5 text-center bg-black">
+    <div class="flex items-center justify-center gap-3 mb-6 opacity-50">
+
+    </div>
+    <p class="text-sm font-semibold text-white tracking-tight mb-2">
+      ElivionAI
+    </p>
+    <p class="text-[10px] text-neutral-600 mb-10">
+      Intelligence, Engineered!
+    </p>
+
+    <div class="flex justify-center gap-8 text-[10px] text-neutral-600 uppercase tracking-widest font-medium">
+      <a href="#" class="hover:text-white transition-colors">Terms</a>
+      <a href="#" class="hover:text-white transition-colors">Privacy</a>
+      <a href="#" class="hover:text-white transition-colors">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Icons
+    lucide.createIcons();
+
+    // Scroll Reveal Observer
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Tabs Logic
+    function switchTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      document.getElementById(`tab-content-${tabName}`).classList.add('active');
+
+      const buttons = ['website', 'funnel', 'auto'];
+      buttons.forEach(btn => {
+        const el = document.getElementById(`tab-btn-${btn}`);
+        if (btn === tabName) {
+          el.className = "px-8 py-2.5 text-xs font-medium rounded-full transition-all duration-300 bg-white/10 text-white shadow-lg border border-white/10";
+        } else {
+          el.className = "px-8 py-2.5 text-xs font-medium rounded-full text-neutral-500 hover:text-white transition-all duration-300 hover:bg-white/5";
+        }
+      });
+    }
+
+    // Accordion Logic
+    function toggleAccordion(id) {
+      const content = document.getElementById(id);
+      const icon = document.getElementById(`icon-${id}`);
+
+      if (content.style.gridTemplateRows === "1fr") {
+        content.classList.remove('open');
+        content.style.gridTemplateRows = "0fr";
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        content.classList.add('open');
+        content.style.gridTemplateRows = "1fr";
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+  </script>
+
+  <!-- Chatbot Widget Integration -->
+  <link rel="stylesheet" href="chatbot-widget.css">
+  <script src="chatbot-widget.js"></script>
+
+</body>
+
+</html>

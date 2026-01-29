@@ -1,0 +1,37 @@
+{
+    "version": 2,
+    "name": "elivionai-landing",
+    "builds": [
+        {
+            "src": "server.js",
+            "use": "@vercel/node"
+        },
+        {
+            "src": "public/**/*",
+            "use": "@vercel/static"
+        }
+    ],
+    "routes": [
+        {
+            "src": "/api/(.*)",
+            "dest": "server.js"
+        },
+        {
+            "src": "/chatbot-widget.css",
+            "dest": "/public/chatbot-widget.css"
+        },
+        {
+            "src": "/chatbot-widget.js",
+            "dest": "/public/chatbot-widget.js"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/public/$1",
+            "continue": true
+        },
+        {
+            "src": "/",
+            "dest": "/public/index.html"
+        }
+    ]
+}

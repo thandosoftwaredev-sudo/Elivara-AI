@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Global Networks - Intelligence Hub</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- Markdown Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="traffic-lights">
+                    <span class="light red"></span>
+                    <span class="light yellow"></span>
+                    <span class="light green"></span>
+                </div>
+                <button class="icon-btn sidebar-collapse" id="sidebarCollapseBtn" title="Close sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M9 3V21" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Fusion AI Header -->
+            <div class="fusion-ai-header">
+                <div class="fusion-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="url(#logoGradient)" stroke-width="2" />
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="24" y2="24">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#ef4444" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="fusion-title">AI Global Networks</span>
+            </div>
+
+            <!-- New Chat Button -->
+            <button class="new-chat-btn" id="newChatBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                        fill="url(#starGradient)" />
+                    <defs>
+                        <linearGradient id="starGradient" x1="0" y1="0" x2="24" y2="24">
+                            <stop offset="0%" stop-color="#f97316" />
+                            <stop offset="100%" stop-color="#d946ef" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>New Chat</span>
+            </button>
+
+            <!-- Chat History -->
+            <div class="chat-history" id="chatHistory">
+                <div class="history-list" id="historyList">
+                    <div class="history-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        <span>Email Outreach</span>
+                    </div>
+                    <div class="history-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        <span>Customer Follow-Up</span>
+                    </div>
+                    <div class="history-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                            <path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        <span>Data Analysis</span>
+                    </div>
+                    <div class="history-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        <span>Meeting Scheduler</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <button class="footer-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" />
+                        <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>My account</span>
+                </button>
+                <button class="footer-item" id="themeToggleBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span id="themeLabel">Light mode</span>
+                </button>
+                <button class="footer-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    <span>Log out</span>
+                </button>
+            </div>
+            <div class="sidebar-glow"></div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Messages Container -->
+            <div class="messages-wrapper">
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="chat-input-box">
+                    <div class="input-top">
+                        <button class="model-pill">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            <span>GPT 4.5</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </button>
+                        <button class="globe-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </button>
+                    </div>
+                    <textarea id="messageInput" placeholder="Schedule meetings and send invites automatically |"
+                        rows="1"></textarea>
+                    <div class="input-bottom">
+                        <div class="suggestion-pills">
+                            <button class="pill">Chat</button>
+                            <button class="pill">Launch Workflow</button>
+                            <button class="pill">Data Analysis</button>
+                        </div>
+                        <button class="send-btn-new" id="sendBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                                    fill="white" />
+                            </svg>
+                            <span>Send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="app-glow"></div>
+        </main>
+    </div>
+
+    <!-- Model Selection Modal -->
+    <div class="modal" id="modelModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Model</h2>
+                <button class="icon-btn" id="closeModelModal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="model-option" data-model="llama-3.3-70b-versatile">
+                    <div class="model-info">
+                        <h3>Llama 3.3 70B</h3>
+                        <p>Most capable model, best for complex tasks</p>
+                    </div>
+                    <div class="model-badge">Recommended</div>
+                </div>
+                <div class="model-option" data-model="llama-3.3-70b-specdec">
+                    <div class="model-info">
+                        <h3>Llama 3.3 70B Turbo</h3>
+                        <p>Fastest 70B model with speculative decoding</p>
+                    </div>
+                    <div class="model-badge">Fast</div>
+                </div>
+                <div class="model-option" data-model="llama-3.1-8b-instant">
+                    <div class="model-info">
+                        <h3>Llama 3.1 8B</h3>
+                        <p>Ultra-fast responses, good for simple queries</p>
+                    </div>
+                    <div class="model-badge">Fastest</div>
+                </div>
+                <div class="model-option" data-model="mixtral-8x7b-32768">
+                    <div class="model-info">
+                        <h3>Mixtral 8x7B</h3>
+                        <p>Balanced performance with long context</p>
+                    </div>
+                </div>
+                <div class="model-option" data-model="gemma2-9b-it">
+                    <div class="model-info">
+                        <h3>Gemma 2 9B</h3>
+                        <p>Efficient and versatile</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <label class="setting-row">
+                    <span>Temperature</span>
+                    <div class="slider-container">
+                        <input type="range" id="temperatureSlider" min="0" max="2" step="0.1" value="0.7">
+                        <span id="temperatureValue">0.7</span>
+                    </div>
+                </label>
+                <label class="setting-row">
+                    <span>Enable Streaming</span>
+                    <input type="checkbox" id="streamToggle" checked class="toggle">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Menu Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content small">
+            <div class="menu-list">
+                <button class="menu-item" id="settingsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Settings</span>
+                </button>
+                <button class="menu-item" id="exportBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15M17 8L12 3M12 3L7 8M12 3V15"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Export chats</span>
+                </button>
+                <button class="menu-item" id="clearAllBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M3 6H5H21M19 6V20C19 21.1046 18.1046 22 17 22H7C5.89543 22 5 21.1046 5 20V6M8 6V4C8 2.89543 8.89543 2 10 2H14C15.1046 2 16 2.89543 16 4V6"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Clear all chats</span>
+                </button>
+                <div class="menu-divider"></div>
+                <a href="index.html" class="menu-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 21.1046 20.1046 22 19 22H5C3.89543 22 3 21.1046 3 20V9Z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Back to home</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Script -->
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
