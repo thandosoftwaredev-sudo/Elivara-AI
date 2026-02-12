@@ -6,53 +6,9 @@ const CONFIG = {
 };
 
 // ==================== COMPANY DATA ====================
-const COMPANY_DATA = {
-  name: "AI Global Networks (AGN)",
-  hq: "Johannesburg, Gauteng, South Africa",
-  founded: "2024",
-  status: "Privately held",
-  industries: [
-    "Corporate and enterprise businesses",
-    "Education and training institutions",
-    "Public and private sector organisations",
-    "Technology startups",
-    "SMEs and growing businesses"
-  ],
-  mission: "To bridge the artificial intelligence accessibility gap by combining innovative AI solutions with human-centred education and ethical AI practices.",
-  vision: "An Africa where artificial intelligence enhances human potential, creates economic opportunity, and is adopted responsibly across industries.",
-  ethicalAI: "Deploying AI systems that are transparent, responsible, fair, secure, and designed to augment human capability rather than replace it.",
-  educationFocus: "Sustainable AI adoption requires understanding and working with AI. Education ensures skills development, workforce readiness, and long-term impact.",
-  founder: "Blaine D. Cook",
-  ceo: "Blaine D. Cook",
-  team: "Multidisciplinary team including AI practitioners, educators, strategists, technologists, and community builders.",
-  services: [
-    "AI strategy and advisory services",
-    "Custom AI solution design and implementation",
-    "AI automation and process optimisation",
-    "AI governance and ethical AI frameworks",
-    "AI education and skills training"
-  ],
-  training: {
-    offerings: [
-      "Corporate AI training and workshops",
-      "Executive AI literacy programs",
-      "Accredited AI courses",
-      "Practical, hands-on AI skills development"
-    ],
-    audience: [
-      "Students and graduates",
-      "Working professionals",
-      "Corporate teams",
-      "Individuals seeking career transitions into AI"
-    ]
-  },
-  faq: {
-    jobReplacement: "No. AGN focuses on AI that augments and supports human work rather than replacing people.",
-    geography: "AGN is Africa-focused but maintains a global outlook on AI innovation and best practices.",
-    type: "AGN is both a software company and an education company. It delivers AI solutions while prioritising education and skills development."
-  },
-  contact: "You can contact AGN via the website contact form, LinkedIn, or official communication channels. We are also active on LinkedIn and Instagram."
-};
+// Note: Company context is now handled by the backend API
+// The COMPANY_CONTEXT in server.js contains all company information
+
 
 // ==================== UTILITIES ====================
 const Utils = {
@@ -243,57 +199,101 @@ class ChatApp {
     this.showTypingIndicator();
 
     try {
-      const lowercaseQuery = content.toLowerCase();
+      console.log('Sending message to API:', {
+        messagesCount: this.currentMessages.length,
+        model: this.settings.model,
+        stream: this.settings.stream
+      });
 
-      setTimeout(() => {
-        this.hideTypingIndicator();
-        let response = "";
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messages: this.currentMessages,
+          model: this.settings.model,
+          temperature: this.settings.temperature,
+          stream: this.settings.stream,
+        }),
+      });
 
-        // Intent detection using COMPANY_DATA
-        if (["hi", "hello", "hey", "greetings"].some(key => lowercaseQuery === key || lowercaseQuery.startsWith(key + " "))) {
-          response = `Hello! Welcome to the **AI Global Networks** Intelligence Hub. How can I assist you with information about our company, solutions, or training programs today?`;
-        } else if (lowercaseQuery.includes("who are you") || lowercaseQuery.includes("what is agn") || lowercaseQuery.includes("what is ai global networks")) {
-          response = `**AI Global Networks (AGN)** is a South African-based AI company focused on ethical AI adoption, innovative solutions, and human-centred education. We help businesses and individuals navigate the AI era responsibly.`;
-        } else if (lowercaseQuery.includes("mission")) {
-          response = `Our mission is to bridge the artificial intelligence accessibility gap by combining innovative AI solutions with human-centred education and ethical AI practices.`;
-        } else if (lowercaseQuery.includes("vision")) {
-          response = `We envision an Africa where artificial intelligence enhances human potential, creates economic opportunity, and is adopted responsibly across industries.`;
-        } else if (lowercaseQuery.includes("ceo") || lowercaseQuery.includes("founder") || lowercaseQuery.includes("blaine")) {
-          response = `**Blaine D. Cook** is the Founder and CEO of AI Global Networks. He leads our multidisciplinary team in driving AI innovation and education across the continent.`;
-        } else if (lowercaseQuery.includes("ethical") || lowercaseQuery.includes("responsible")) {
-          response = `Ethical AI at AGN means deploying systems that are transparent, responsible, fair, and secure. We focus on augmenting human capability rather than replacing it.`;
-        } else if (lowercaseQuery.includes("service") || lowercaseQuery.includes("solution") || lowercaseQuery.includes("offer") || lowercaseQuery.includes("what do you do")) {
-          response = `AGN offers a comprehensive range of services:\n\n` +
-            COMPANY_DATA.services.map(s => `- ${s}`).join("\n") +
-            `\n\nWe design and implement tailored AI solutions aligned with your organization's unique goals.`;
-        } else if (lowercaseQuery.includes("train") || lowercaseQuery.includes("education") || lowercaseQuery.includes("course") || lowercaseQuery.includes("workshop")) {
-          response = `We provide various AI education programs including:\n\n` +
-            COMPANY_DATA.training.offerings.map(o => `- ${o}`).join("\n") +
-            `\n\nOur programs are open to students, professionals, and corporate teams looking to upskill in AI.`;
-        } else if (lowercaseQuery.includes("location") || lowercaseQuery.includes("where are you") || lowercaseQuery.includes("based")) {
-          response = `AI Global Networks is headquartered in **Johannesburg, Gauteng, South Africa**.`;
-        } else if (lowercaseQuery.includes("industry") || lowercaseQuery.includes("sector")) {
-          response = `We serve a wide range of sectors, including corporate enterprises, educational institutions, the public sector, technology startups, and SMEs.`;
-        } else if (lowercaseQuery.includes("job") || lowercaseQuery.includes("replace") || lowercaseQuery.includes("workforce")) {
-          response = `At AGN, we believe AI should **augment and support human work** rather than replace people. Our focus on education ensures that teams are prepared to work alongside AI effectively.`;
-        } else if (lowercaseQuery.includes("contact") || lowercaseQuery.includes("reach out") || lowercaseQuery.includes("touch")) {
-          response = COMPANY_DATA.contact;
-        } else if (lowercaseQuery.includes("software") || lowercaseQuery.includes("both")) {
-          response = `AGN is both a software company and an education company. It delivers cutting-edge AI solutions while prioritising the skills development necessary for long-term impact.`;
-        } else {
-          // Strictly focus on AGN
-          response = `I'm here to provide information specifically about **AI Global Networks**. I'm sorry I can't assist with that particular query, but I'd be happy to tell you more about our AI solutions, training programs, or our mission for ethical AI in Africa!`;
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to get response');
+      }
+
+      this.hideTypingIndicator();
+
+      if (this.settings.stream) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let assistantMessage = '';
+        let messageDiv = null;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value, { stream: true });
+          const lines = chunk.split('\n');
+
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              const data = line.slice(6);
+
+              if (data === '[DONE]') {
+                this.currentMessages.push({ role: 'assistant', content: assistantMessage });
+                this.saveChat();
+                break;
+              }
+
+              try {
+                const parsed = JSON.parse(data);
+                const content = parsed.choices[0]?.delta?.content || '';
+
+                if (content) {
+                  assistantMessage += content;
+
+                  if (!messageDiv) {
+                    messageDiv = this.createMessageElement('assistant');
+                  }
+
+                  const contentDiv = messageDiv.querySelector('.message-content');
+                  contentDiv.innerHTML = MessageFormatter.format(assistantMessage);
+                  this.scrollToBottom();
+                }
+              } catch (e) {
+                // Skip invalid JSON
+              }
+            }
+          }
         }
 
-        this.addMessage('assistant', response);
-        this.currentMessages.push({ role: 'assistant', content: response });
+        // Finalize message with highlights and copy buttons
+        if (messageDiv) {
+          const contentDiv = messageDiv.querySelector('.message-content');
+          MessageFormatter.highlightCode(contentDiv);
+          MessageFormatter.addCopyButtons(contentDiv);
+        }
+      } else {
+        const data = await response.json();
+        const assistantMessage = data.message;
+
+        this.addMessage('assistant', assistantMessage);
+        this.currentMessages.push({ role: 'assistant', content: assistantMessage });
         this.saveChat();
-      }, 1500);
+      }
 
     } catch (error) {
-      console.error(error);
+      console.error('Chat error:', error);
+      console.error('Error details:', {
+        message: error.message,
+        stack: error.stack
+      });
       this.hideTypingIndicator();
-      UI.showToast('Failed to generate response', 'error');
+      UI.showToast(error.message || 'Failed to generate response', 'error');
+      this.addMessage('assistant', 'I encountered an error while processing your request. Please check the browser console for details and ensure the server is running with a valid API key.');
     }
   }
 
@@ -340,17 +340,17 @@ class ChatApp {
     const container = document.getElementById('messagesContainer');
     container.innerHTML = `
       <div class="welcome-screen" id="welcomeScreen">
-        <h1>Welcome to AI Global Networks</h1>
-        <p class="welcome-subtitle">Ask me anything about our mission, AI solutions, or training programs.</p>
+        <h1>Welcome to ElivaraAI</h1>
+        <p class="welcome-subtitle">Intelligence, Engineered. Ask me about our AI automation solutions.</p>
         
         <div class="user-guide">
           <h3>Conversation Guide</h3>
           <ul>
-            <li><strong>"What do you do?"</strong> - Learn about our AI services.</li>
-            <li><strong>"Tell me about your mission"</strong> - Discover our core purpose.</li>
-            <li><strong>"Who is the CEO?"</strong> - Meet our leadership.</li>
-            <li><strong>"Do you provide training?"</strong> - Check our education programs.</li>
-            <li><strong>"What is ethical AI?"</strong> - Understand our responsibility focus.</li>
+            <li><strong>"What services do you offer?"</strong> - Learn about our AI automation solutions.</li>
+            <li><strong>"Tell me about your AI agents"</strong> - Discover our autonomous AI systems.</li>
+            <li><strong>"How can AI help my business?"</strong> - Understand the benefits.</li>
+            <li><strong>"What industries do you serve?"</strong> - See who we work with.</li>
+            <li><strong>"How do I get started?"</strong> - Book a consultation.</li>
           </ul>
         </div>
       </div>

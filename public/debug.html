@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Chatbot Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #0A8F6A;
+        }
+
+        .test-section {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .test-section h2 {
+            color: #0A8F6A;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        button {
+            background: #0A8F6A;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: #0a7a5a;
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .output {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .success {
+            color: #44ff44;
+        }
+
+        .error {
+            color: #ff4444;
+        }
+
+        .info {
+            color: #4444ff;
+        }
+
+        .warning {
+            color: #ffaa44;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: #fff;
+            font-family: inherit;
+            margin-bottom: 10px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .message.user {
+            background: #0A8F6A;
+            margin-left: 20%;
+        }
+
+        .message.assistant {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            margin-right: 20%;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔧 ElivaraAI Chatbot Complete Test Suite</h1>
+
+        <!-- Test 1: Health Check -->
+        <div class="test-section">
+            <h2>1. Server Health Check</h2>
+            <button onclick="testHealth()">Test Health Endpoint</button>
+            <div id="health-output" class="output"></div>
+        </div>
+
+        <!-- Test 2: Simple API Test -->
+        <div class="test-section">
+            <h2>2. Simple API Test (Non-Streaming)</h2>
+            <button onclick="testSimpleAPI()">Send Test Message</button>
+            <div id="api-output" class="output"></div>
+        </div>
+
+        <!-- Test 3: Streaming API Test -->
+        <div class="test-section">
+            <h2>3. Streaming API Test</h2>
+            <button onclick="testStreamingAPI()">Test Streaming</button>
+            <div id="stream-output" class="output"></div>
+        </div>
+
+        <!-- Test 4: Interactive Chat -->
+        <div class="test-section">
+            <h2>4. Interactive Chat Test</h2>
+            <div class="chat-container">
+                <div id="chat-messages" class="messages"></div>
+                <div class="input-area">
+                    <input type="text" id="chat-input" placeholder="Type your message..."
+                        onkeypress="if(event.key==='Enter') sendChatMessage()">
+                    <button onclick="sendChatMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 5: Error Scenarios -->
+        <div class="test-section">
+            <h2>5. Error Handling Test</h2>
+            <button onclick="testInvalidRequest()">Test Invalid Request</button>
+            <div id="error-output" class="output"></div>
+        </div>
+    </div>
+
+    <script>
+        let chatMessages = [];
+
+        function log(elementId, message, type = 'info') {
+            const output = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type;
+            output.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        async function testHealth() {
+            const output = document.getElementById('health-output');
+            output.innerHTML = '';
+            log('health-output', 'Testing /api/health endpoint...', 'info');
+
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+
+                if (response.ok) {
+                    log('health-output', '✅ Health check passed!', 'success');
+                    log('health-output', JSON.stringify(data, null, 2), 'success');
+                } else {
+                    log('health-output', '❌ Health check failed!', 'error');
+                    log('health-output', JSON.stringify(data, null, 2), 'error');
+                }
+            } catch (error) {
+                log('health-output', '❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        async function testSimpleAPI() {
+            const output = document.getElementById('api-output');
+            output.innerHTML = '';
+            log('api-output', 'Sending test message to /api/chat...', 'info');
+
+            try {
+                const requestBody = {
+                    messages: [{ role: 'user', content: 'What services do you offer?' }],
+                    model: 'llama-3.3-70b-versatile',
+                    temperature: 0.7,
+                    stream: false
+                };
+
+                log('api-output', 'Request: ' + JSON.stringify(requestBody, null, 2), 'info');
+
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    log('api-output', '❌ API Error: ' + JSON.stringify(error, null, 2), 'error');
+                    return;
+                }
+
+                const data = await response.json();
+                log('api-output', '✅ Response received!', 'success');
+                log('api-output', 'Message: ' + data.message, 'success');
+                log('api-output', 'Model: ' + data.model, 'info');
+
+            } catch (error) {
+                log('api-output', '❌ Error: ' + error.message, 'error');
+                log('api-output', 'Stack: ' + error.stack, 'error');
+            }
+        }
+
+        async function testStreamingAPI() {
+            const output = document.getElementById('stream-output');
+            output.innerHTML = '';
+            log('stream-output', 'Testing streaming API...', 'info');
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [{ role: 'user', content: 'Tell me about ElivaraAI in one sentence.' }],
+                        model: 'llama-3.3-70b-versatile',
+                        temperature: 0.7,
+                        stream: true
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    log('stream-output', '❌ Error: ' + JSON.stringify(error, null, 2), 'error');
+                    return;
+                }
+
+                log('stream-output', '✅ Streaming started...', 'success');
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let fullMessage = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value, { stream: true });
+                    const lines = chunk.split('\n');
+
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const data = line.slice(6);
+                            if (data === '[DONE]') {
+                                log('stream-output', '✅ Stream complete!', 'success');
+                                log('stream-output', 'Full message: ' + fullMessage, 'success');
+                                break;
+                            }
+
+                            try {
+                                const parsed = JSON.parse(data);
+                                const content = parsed.choices[0]?.delta?.content || '';
+                                if (content) {
+                                    fullMessage += content;
+                                }
+                            } catch (e) {
+                                // Skip invalid JSON
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                log('stream-output', '❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            input.value = '';
+            const messagesDiv = document.getElementById('chat-messages');
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+
+            chatMessages.push({ role: 'user', content: message });
+
+            // Add loading indicator
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'message assistant';
+            loadingMsg.textContent = '...';
+            loadingMsg.id = 'loading-msg';
+            messagesDiv.appendChild(loadingMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: chatMessages,
+                        model: 'llama-3.3-70b-versatile',
+                        temperature: 0.7,
+                        stream: false
+                    })
+                });
+
+                loadingMsg.remove();
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'message assistant';
+                    errorMsg.style.color = '#ff4444';
+                    errorMsg.textContent = 'Error: ' + (error.error || 'Unknown error');
+                    messagesDiv.appendChild(errorMsg);
+                    return;
+                }
+
+                const data = await response.json();
+                const assistantMsg = document.createElement('div');
+                assistantMsg.className = 'message assistant';
+                assistantMsg.textContent = data.message;
+                messagesDiv.appendChild(assistantMsg);
+
+                chatMessages.push({ role: 'assistant', content: data.message });
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            } catch (error) {
+                loadingMsg.remove();
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message assistant';
+                errorMsg.style.color = '#ff4444';
+                errorMsg.textContent = 'Error: ' + error.message;
+                messagesDiv.appendChild(errorMsg);
+            }
+        }
+
+        async function testInvalidRequest() {
+            const output = document.getElementById('error-output');
+            output.innerHTML = '';
+            log('error-output', 'Testing error handling with invalid request...', 'info');
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [], // Invalid: empty messages
+                        model: 'llama-3.3-70b-versatile'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    log('error-output', '✅ Error handling works! Got expected error:', 'success');
+                    log('error-output', JSON.stringify(data, null, 2), 'warning');
+                } else {
+                    log('error-output', '⚠️ Should have returned an error', 'warning');
+                }
+            } catch (error) {
+                log('error-output', '❌ Unexpected error: ' + error.message, 'error');
+            }
+        }
+
+        // Auto-run health check on load
+        window.addEventListener('load', () => {
+            testHealth();
+        });
+    </script>
+</body>
+
+</html>

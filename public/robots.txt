@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://elivionai.vercel.app/sitemap.xml
+Sitemap: https://elivaraai.vercel.app/sitemap.xml

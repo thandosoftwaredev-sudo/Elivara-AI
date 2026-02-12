@@ -9,7 +9,7 @@ class ChatbotWidget {
         this.model = 'llama-3.3-70b-versatile';
         this.temperature = 0.7;
         this.stream = true;
-        this.storageKey = 'elivionai_chat_history';
+        this.storageKey = 'elivaraai_chat_history';
 
         this.init();
     }
@@ -70,7 +70,7 @@ class ChatbotWidget {
                         </svg>
                     </div>
                     <div class="chatbot-widget-info">
-                        <h3>ElivionAI AI</h3>
+                        <h3>ElivaraAI AI</h3>
                         <p>Online • Ready to help</p>
                     </div>
                 </div>
@@ -197,7 +197,7 @@ class ChatbotWidget {
                         <path d="M9 20v2"></path>
                     </svg>
                 </div>
-                <h4>Welcome to ElivionAI AI</h4>
+                <h4>Welcome to ElivaraAI AI</h4>
                 <p>I'm here to help you learn about our AI automation solutions. How can I assist you today?</p>
                 <div class="chatbot-quick-actions">
                     <button class="chatbot-quick-action" onclick="chatbotWidget.quickAction('Tell me about your services')">

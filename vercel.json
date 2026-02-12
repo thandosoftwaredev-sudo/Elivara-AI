@@ -1,6 +1,6 @@
 {
     "version": 2,
-    "name": "elivionai-landing",
+    "name": "elivaraai-landing",
     "builds": [
         {
             "src": "server.js",

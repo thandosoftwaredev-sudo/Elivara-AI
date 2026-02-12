@@ -1,5 +1,5 @@
 {
-  "name": "elivionai-chatbot",
+  "name": "elivaraai-chatbot",
   "version": "1.0.0",
   "description": "Secure chatbot for AI Global Networks with backend API",
   "main": "server.js",
